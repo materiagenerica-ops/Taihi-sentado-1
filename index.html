@@ -1,531 +1,809 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rúbrica Índice de Sobriedad Metabólica | ELITE 2.0</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #0891b2;
-            --secondary-color: #22d3ee;
-            --accent-bg: #ecfeff;
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-color: #334155;
-            --border-color: #cbd5e1;
-            --optimo: #10b981;
-            --moderado: #f59e0b;
-            --critico: #ef4444;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.5; padding: 20px; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tai Chi en Silla — Seguimiento Diario</title>
+  <style>
+    :root {
+      --bg: #f7f3eb;
+      --card: #fdfaf5;
+      --sage: #dbe7e1;
+      --sage-dark: #4f6f61;
+      --peach: #f3dfc8;
+      --terracotta: #c98a6b;
+      --terracotta-dark: #a6684a;
+      --text: #2f2a24;
+      --muted: #6c6256;
+      --border: #e2d9c9;
+      --radius: 14px;
+      --shadow: 0 4px 14px rgba(47, 42, 36, 0.06);
+    }
 
-        .container { max-width: 1150px; margin: 0 auto; }
-        .card { background: var(--card-bg); border-radius: 8px; padding: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px; border-top: 4px solid var(--primary-color); }
-        h2 { font-size: 1.25rem; color: var(--primary-color); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-        .subtitle { color: #64748b; font-size: 0.9rem; margin-bottom: 20px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        .header-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; background: var(--accent-bg); padding: 15px; border-radius: 6px; border: 1px solid #cffafe; margin-bottom: 20px; }
-        .form-group { display: flex; flex-direction: column; gap: 5px; }
-        label { font-size: 0.85rem; font-weight: 600; color: var(--primary-color); }
-        input, select, textarea { padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 4px; font-size: 0.9rem; background: #fff; }
-        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-color); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
 
-        .btn-auto { background-color: #0e7490; color: white; border: none; padding: 9px 14px; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; align-self: flex-end; height: 38px; }
-        .btn-auto:hover { background-color: #155e75; }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
 
-        /* Tabla Rúbrica */
-        .rubric-wrapper { overflow-x: auto; margin-top: 10px; }
-        .rubric-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 850px; }
-        .rubric-table th, .rubric-table td { border: 1px solid #e2e8f0; padding: 12px; vertical-align: top; }
-        .rubric-table th { background-color: #f1f5f9; color: var(--primary-color); text-align: center; font-weight: 700; }
-        .rubric-table th.dim-col { text-align: left; width: 22%; background-color: var(--accent-bg); }
-        .dim-title { font-weight: 700; color: #0f172a; display: block; margin-bottom: 4px; }
-        .dim-weight { font-size: 0.75rem; color: var(--primary-color); font-weight: 600; background: #cffafe; padding: 2px 6px; border-radius: 4px; display: inline-block; }
+    header {
+      background: var(--peach);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
 
-        .level-option { display: flex; flex-direction: column; gap: 6px; cursor: pointer; padding: 8px; border-radius: 6px; border: 2px solid transparent; transition: all 0.2s ease; height: 100%; }
-        .level-option:hover { background-color: #f8fafc; border-color: #cbd5e1; }
-        .level-option.selected-0 { background-color: #fef2f2; border-color: var(--critico); }
-        .level-option.selected-1 { background-color: #fffbeb; border-color: var(--moderado); }
-        .level-option.selected-2 { background-color: #f0f9ff; border-color: #0284c7; }
-        .level-option.selected-3 { background-color: #ecfdf5; border-color: var(--optimo); }
+    header h1 {
+      font-size: 1.85rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
 
-        .level-header { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 0.8rem; }
-        .pts-badge { padding: 2px 6px; border-radius: 4px; font-size: 0.72rem; background: #e2e8f0; color: #334155; }
-        .level-desc { font-size: 0.8rem; color: #475569; }
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
 
-        /* Panel Resultado ISM */
-        .result-panel { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 8px; padding: 20px; margin-top: 20px; transition: border-color 0.3s ease; }
-        .result-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 12px; }
-        .ism-score-box { display: flex; align-items: baseline; gap: 10px; }
-        .ism-percentage { font-size: 2.2rem; font-weight: 800; color: var(--primary-color); }
-        .ism-raw { font-size: 0.9rem; color: #64748b; font-weight: 600; }
-        .ism-badge { padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
 
-        .progress-track { width: 100%; height: 16px; background: #e2e8f0; border-radius: 8px; overflow: hidden; margin-bottom: 15px; }
-        .progress-fill { height: 100%; width: 0%; transition: width 0.4s ease, background-color 0.4s ease; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
 
-        .clinical-interpretation { padding: 12px 15px; border-radius: 6px; font-size: 0.88rem; background: #fff; border-left: 4px solid var(--primary-color); }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #999;
+    }
+    .dot.online { background: #2e8b57; }
+    .dot.offline { background: #d97706; }
 
-        .actions-bar { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
-        .btn-save { background-color: var(--primary-color); color: white; border: none; padding: 11px 20px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; }
-        .btn-save:hover { background-color: #0e7490; }
-        .btn-reset { background-color: #e2e8f0; color: #334155; border: none; padding: 11px 16px; border-radius: 5px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
-        .btn-reset:hover { background-color: #cbd5e1; }
-    </style>
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      color: var(--sage-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .guide-img-wrap {
+      text-align: center;
+    }
+
+    .guide-img-wrap img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .img-fallback {
+      display: none;
+      padding: 18px;
+      background: var(--sage);
+      border-radius: 10px;
+      color: var(--sage-dark);
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid var(--sage-dark);
+      border-color: var(--sage-dark);
+    }
+
+    .progress-wrap {
+      margin: 14px 0 18px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 14px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage-dark);
+      transition: width 0.25s ease;
+    }
+
+    .exercises-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .exercise-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .exercise-item:hover {
+      background: var(--sage);
+    }
+
+    .exercise-item.checked {
+      background: var(--sage);
+      border-color: var(--sage-dark);
+      font-weight: 600;
+    }
+
+    .exercise-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--sage-dark);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--sage-dark);
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: var(--peach);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-accent {
+      background: var(--terracotta);
+      color: #fff;
+    }
+    .btn-accent:hover { background: var(--terracotta-dark); }
+
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      background: #c0564b;
+      color: #fff;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--sage);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--peach);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>Tai Chi en Silla para Mayores de 50 Años</h1>
+      <p>Registro diario de 15 ejercicios suaves de movilidad y bienestar</p>
+      <div class="status-bar no-print">
+        <span class="status-pill">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">Conectando a Firebase...</span>
+        </span>
+        <button type="button" id="toggleGuideBtn" class="btn-secondary btn-small">
+          Ocultar imagen guía
+        </button>
+      </div>
+    </header>
 
-    <main class="container">
-        <div class="card">
-            <h2><i class="fa-solid fa-scale-balanced"></i> Rúbrica de Valoración: Índice de Sobriedad Metabólica (ISM)</h2>
-            <p class="subtitle">
-                Evaluación contextual previa al análisis onírico. Mide la estabilidad fisiológica y energética basal del paciente cruzando sueño, calidad nutricional, frecuencia de ingestas y carga de fatiga (Escala 0% – 100%).
-            </p>
-
-            <!-- Selección de Paciente y Autocarga desde Seguimiento -->
-            <div class="header-grid">
-                <div class="form-group">
-                    <label for="select-patient"><i class="fa-solid fa-user-injured"></i> Paciente</label>
-                    <select id="select-patient">
-                        <option value="">-- Seleccionar Paciente --</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="eval-date"><i class="fa-regular fa-calendar"></i> Fecha de Evaluación Onírica</label>
-                    <input type="date" id="eval-date">
-                </div>
-                <div class="form-group">
-                    <button type="button" class="btn-auto" onclick="autocompletarDesdeUltimoParte()">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i> Precargar desde Último Parte Diario
-                    </button>
-                </div>
-            </div>
-
-            <!-- Tabla de Rúbrica -->
-            <div class="rubric-wrapper">
-                <table class="rubric-table">
-                    <thead>
-                        <tr>
-                            <th class="dim-col">Dimensión Fisiológica / Parte Diario</th>
-                            <th>Nivel 0 — Crítico / Ruido Alto<br><span style="font-weight:normal; font-size:0.75rem;">(0 pts)</span></th>
-                            <th>Nivel 1 — Bajo / Inestable<br><span style="font-weight:normal; font-size:0.75rem;">(1 pt)</span></th>
-                            <th>Nivel 2 — Moderado / Aceptable<br><span style="font-weight:normal; font-size:0.75rem;">(2 pts)</span></th>
-                            <th>Nivel 3 — Sobriedad Óptima<br><span style="font-weight:normal; font-size:0.75rem;">(3 pts)</span></th>
-                        </tr>
-                    </thead>
-                    <tbody id="rubric-body">
-                        <!-- Dimensión 1: Sueño -->
-                        <tr data-dim="sueno" data-weight="30">
-                            <td>
-                                <span class="dim-title"><i class="fa-solid fa-moon" style="color:#3b82f6;"></i> 1. Arquitectura y Duración del Sueño</span>
-                                <span class="dim-weight">Ponderación: 30%</span>
-                                <p style="font-size:0.76rem; color:#64748b; margin-top:5px;">Evalúa las horas de descanso (<code>sueno_horas</code>) y la continuidad sin fragmentación.</p>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('sueno', 0, this)">
-                                    <div class="level-header"><span>Privación Severa</span><span class="pts-badge">0 / 3</span></div>
-                                    <span class="level-desc">Menos de 5 horas de sueño o insomnio severo con múltiples despertares. Alta deuda REM.</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('sueno', 1, this)">
-                                    <div class="level-header"><span>Sueño Insuficiente</span><span class="pts-badge">1 / 3</span></div>
-                                    <span class="level-desc">Entre 5.0 y 5.9 horas. Descanso superficial o fragmentado que altera el tono onírico.</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('sueno', 2, this)">
-                                    <div class="level-header"><span>Sueño Aceptable</span><span class="pts-badge">2 / 3</span></div>
-                                    <span class="level-desc">Entre 6.0 y 6.9 horas. Recuperación parcial con leve latencia al despertar.</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('sueno', 3, this)">
-                                    <div class="level-header"><span>Descanso Reparador</span><span class="pts-badge">3 / 3</span></div>
-                                    <span class="level-desc">7.0 a 9.0 horas continuas. Consolidación sináptica estable y ciclicidad REM limpia.</span>
-                                </label>
-                            </td>
-                        </tr>
-
-                        <!-- Dimensión 2: Calidad Calórica -->
-                        <tr data-dim="calidad" data-weight="25">
-                            <td>
-                                <span class="dim-title"><i class="fa-solid fa-utensils" style="color:#10b981;"></i> 2. Balance Calórico y Digestivo</span>
-                                <span class="dim-weight">Ponderación: 25%</span>
-                                <p style="font-size:0.76rem; color:#64748b; margin-top:5px;">Evalúa el perfil nutricional (<code>alimentacion_calidad</code>) y su impacto metabólico nocturno.</p>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('calidad', 0, this)">
-                                    <div class="level-header"><span>Sobrecarga / Déficit Agudo</span><span class="pts-badge">0 / 3</span></div>
-                                    <span class="level-desc">Ingesta Hipercalórica pesada nocturna o Hipocalórica severa con marcado distrés digestivo/glucémico.</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('calidad', 1, this)">
-                                    <div class="level-header"><span>Desbalance Calórico</span><span class="pts-badge">1 / 3</span></div>
-                                    <span class="level-desc">Predominio Hipocalórico o Hipercalórico sostenido que genera ruido somático durante el sueño.</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('calidad', 2, this)">
-                                    <div class="level-header"><span>Equilibrio Parcial</span><span class="pts-badge">2 / 3</span></div>
-                                    <span class="level-desc">Pauta mayormente Normocalórica con desajustes menores en horarios o densidad de cena.</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('calidad', 3, this)">
-                                    <div class="level-header"><span>Normocalórica Estable</span><span class="pts-badge">3 / 3</span></div>
-                                    <span class="level-desc">Alimentación Normocalórica equilibrada, digestión liviana y glucemia nocturna estable.</span>
-                                </label>
-                            </td>
-                        </tr>
-
-                        <!-- Dimensión 3: Ritmo de Ingestas -->
-                        <tr data-dim="comidas" data-weight="20">
-                            <td>
-                                <span class="dim-title"><i class="fa-solid fa-clock-rotate-left" style="color:#0891b2;"></i> 3. Ritmo y Frecuencia de Ingestas</span>
-                                <span class="dim-weight">Ponderación: 20%</span>
-                                <p style="font-size:0.76rem; color:#64748b; margin-top:5px;">Evalúa la regularidad diaria de comidas (<code>alimentacion_comidas</code>) y estabilidad circadiana.</p>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('comidas', 0, this)">
-                                    <div class="level-header"><span>Desorden Severo</span><span class="pts-badge">0 / 3</span></div>
-                                    <span class="level-desc">1 comida única o atracones nocturnos/desorden total de horarios (>6 comidas desestructuradas).</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('comidas', 1, this)">
-                                    <div class="level-header"><span>Frecuencia Irregular</span><span class="pts-badge">1 / 3</span></div>
-                                    <span class="level-desc">2 comidas diarias con ayunos no planificados prolongados o saltos de ingesta clave.</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('comidas', 2, this)">
-                                    <div class="level-header"><span>Ritmo Moderado</span><span class="pts-badge">2 / 3</span></div>
-                                    <span class="level-desc">3 comidas principales con leve variabilidad horaria, sin ingestas tardías disruptivas.</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('comidas', 3, this)">
-                                    <div class="level-header"><span>Sincronía Circadiana</span><span class="pts-badge">3 / 3</span></div>
-                                    <span class="level-desc">4 a 5 comidas estructuradas y regulares, respetando ventana de ayuno nocturno fisiológico.</span>
-                                </label>
-                            </td>
-                        </tr>
-
-                        <!-- Dimensión 4: Fatiga y Carga Somática -->
-                        <tr data-dim="fatiga" data-weight="25">
-                            <td>
-                                <span class="dim-title"><i class="fa-solid fa-battery-half" style="color:#f59e0b;"></i> 4. Nivel de Fatiga y Carga Somática</span>
-                                <span class="dim-weight">Ponderación: 25%</span>
-                                <p style="font-size:0.76rem; color:#64748b; margin-top:5px;">Evalúa el desgaste basal reportado (<code>nivel_fatiga</code>) previo al ciclo de sueño.</p>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('fatiga', 0, this)">
-                                    <div class="level-header"><span>Muy Fatigado</span><span class="pts-badge">0 / 3</span></div>
-                                    <span class="level-desc">Agotamiento físico/cognitivo extremo. Alta probabilidad de sueños compensatorios o fragmentados.</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('fatiga', 1, this)">
-                                    <div class="level-header"><span>Fatigado</span><span class="pts-badge">1 / 3</span></div>
-                                    <span class="level-desc">Cansancio marcado al cierre de la jornada con reserva energética disminuida.</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('fatiga', 2, this)">
-                                    <div class="level-header"><span>Poco Fatigado</span><span class="pts-badge">2 / 3</span></div>
-                                    <span class="level-desc">Fatiga fisiológica normal acorde a la demanda diaria, sin sobrecarga residual.</span>
-                                </label>
-                            </td>
-                            <td>
-                                <label class="level-option" onclick="seleccionarNivel('fatiga', 3, this)">
-                                    <div class="level-header"><span>Sin Fatiga</span><span class="pts-badge">3 / 3</span></div>
-                                    <span class="level-desc">Homeostasis energética plena. Condición basal óptima para lectura onírica limpia.</span>
-                                </label>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Resultado Calculado en Porcentaje -->
-            <div class="result-panel" id="result-panel">
-                <div class="result-header">
-                    <div class="ism-score-box">
-                        <span style="font-weight: 700; color: #334155; font-size: 1rem;">Índice de Sobriedad Metabólica (ISM):</span>
-                        <span class="ism-percentage" id="ism-percent-display">0%</span>
-                        <span class="ism-raw" id="ism-raw-display">(0 / 12 pts ponderados)</span>
-                    </div>
-                    <span class="ism-badge" id="ism-status-badge" style="background: #e2e8f0; color: #475569;">Pendiente de Evaluación</span>
-                </div>
-
-                <div class="progress-track">
-                    <div class="progress-fill" id="ism-progress-fill"></div>
-                </div>
-
-                <div class="clinical-interpretation" id="ism-interpretation">
-                    Seleccione un nivel en cada una de las 4 dimensiones de la rúbrica (o utilice el botón de precarga desde el parte diario) para calcular el porcentaje de sobriedad metabólica del registro onírico.
-                </div>
-            </div>
-
-            <div class="form-group" style="margin-top: 15px;">
-                <label for="ism-notes"><i class="fa-solid fa-notes-medical"></i> Notas Contextuales del Analizador Onírico</label>
-                <textarea id="ism-notes" rows="2" placeholder="Observaciones adicionales sobre ingestas tardías, medicación, cafeína o contexto del sueño..."></textarea>
-            </div>
-
-            <div class="actions-bar">
-                <button type="button" class="btn-reset" onclick="reiniciarRubrica()"><i class="fa-solid fa-rotate-left"></i> Limpiar Rúbrica</button>
-                <button type="button" class="btn-save" onclick="guardarEvaluacionISM()"><i class="fa-solid fa-floppy-disk"></i> Guardar Índice en Base de Datos</button>
-            </div>
+    <section id="guideCard" class="card">
+      <h2>Guía visual de ejercicios</h2>
+      <div class="guide-img-wrap">
+        <img
+          id="guideImage"
+          src="taichi.jpeg"
+          alt="Guía de 15 ejercicios de Tai Chi en silla para mayores de 50 años"
+          onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='block';"
+        />
+        <div id="imgFallback" class="img-fallback">
+          No se encontró <strong>taichi.jpeg</strong> en la misma carpeta que <code>index.html</code>.
+          Sube la imagen con ese nombre exacto a tu repositorio para verla aquí.
         </div>
-    </main>
+      </div>
+    </section>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    <section class="card">
+      <h2 id="formTitle">Registrar sesión diaria</h2>
+      <form id="taichiForm">
+        <input type="hidden" id="editingId" value="" />
+        <div class="form-grid">
+          <label class="field">
+            Fecha
+            <input type="date" id="fecha" required />
+          </label>
+          <label class="field">
+            Nombre del usuario
+            <input type="text" id="nombre" placeholder="Ej. María Gómez" required />
+          </label>
+          <label class="field">
+            Edad
+            <input type="number" id="edad" min="50" max="110" placeholder="Ej. 64" required />
+          </label>
+        </div>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyCJietA0GuHsUpkN2-lk38Y3L6VDROxvZs",
-            authDomain: "materiales-terapeuticos.firebaseapp.com",
-            projectId: "materiales-terapeuticos",
-            storageBucket: "materiales-terapeuticos.firebasestorage.app",
-            messagingSenderId: "827133493876",
-            appId: "1:827133493876:web:7d51b4befe64e0f8dfc721"
-        };
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Progreso de la rutina</span>
+            <span id="progressCount">0 / 15 ejercicios (0%)</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        <div class="btn-row no-print" style="margin-bottom: 14px;">
+          <button type="button" id="selectAllBtn" class="btn-secondary btn-small">Marcar los 15</button>
+          <button type="button" id="clearAllBtn" class="btn-secondary btn-small">Desmarcar todos</button>
+        </div>
 
-        // Pesos porcentuales por dimensión (suman 100%)
-        const pesosDimension = {
-            sueno: 30,
-            calidad: 25,
-            comidas: 20,
-            fatiga: 25
-        };
+        <div id="exercisesGrid" class="exercises-grid"></div>
 
-        let puntajesSeleccionados = {
-            sueno: null,
-            calidad: null,
-            comidas: null,
-            fatiga: null
-        };
+        <label class="field">
+          Observaciones o cómo se sintió hoy (opcional)
+          <textarea id="notas" rows="2" placeholder="Ej. Buena respiración, sin molestias en hombros..."></textarea>
+        </label>
 
-        let listaPacientes = [];
+        <div class="btn-row no-print">
+          <button type="submit" id="submitBtn" class="btn-primary">Guardar registro</button>
+          <button type="button" id="cancelEditBtn" class="btn-secondary" style="display: none;">Cancelar edición</button>
+          <button type="button" id="resetBtn" class="btn-secondary">Limpiar formulario</button>
+        </div>
+      </form>
+    </section>
 
-        async function initFormulario() {
-            document.getElementById('eval-date').valueAsDate = new Date();
-            const selectEl = document.getElementById('select-patient');
-            try {
-                const snap = await getDocs(collection(db, "patients"));
-                snap.forEach(docSnap => {
-                    const data = docSnap.data();
-                    const nombre = data.name || data.nombre || data.usuario || "Sin Nombre";
-                    const usuario = data.usuario || (data.admision_protocolo ? data.admision_protocolo.usuario : null);
-                    listaPacientes.push({ id: docSnap.id, nombre, usuario });
-                    selectEl.innerHTML += `<option value="${docSnap.id}">${nombre.toUpperCase()} (${usuario || 'Sin usuario'})</option>`;
-                });
-            } catch (err) {
-                console.warn("No se pudieron cargar los pacientes desde Firestore:", err);
-            }
+    <section class="card">
+      <h2>
+        Historial de sesiones
+        <span class="btn-row no-print" style="margin-top: 0;">
+          <button type="button" id="exportCsvBtn" class="btn-accent btn-small">Exportar CSV</button>
+          <button type="button" onclick="window.print()" class="btn-secondary btn-small">Imprimir / PDF</button>
+        </span>
+      </h2>
+
+      <div class="filters no-print">
+        <label class="field">
+          Filtrar por nombre
+          <input type="text" id="filterName" placeholder="Buscar persona..." />
+        </label>
+        <label class="field">
+          Filtrar por fecha
+          <input type="date" id="filterDate" />
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Nombre</th>
+              <th>Edad</th>
+              <th>Completados</th>
+              <th>Ejercicios realizados</th>
+              <th>Notas</th>
+              <th class="no-print">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+        <p id="emptyMsg" class="empty-msg">Todavía no hay sesiones registradas.</p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs6XmCSgZVAMjev2UDTJPz1Ji5-FZPCnc",
+      authDomain: "taichi-9cd0f.firebaseapp.com",
+      projectId: "taichi-9cd0f",
+      storageBucket: "taichi-9cd0f.firebasestorage.app",
+      messagingSenderId: "481819671382",
+      appId: "1:481819671382:web:c69dd07184eadc4de434f7"
+    };
+
+    const EXERCISES = [
+      "1. Respiración Profunda",
+      "2. Abrir el Pecho",
+      "3. Empujar con las Palmas",
+      "4. Manos como Nubes",
+      "5. Sostener la Bola",
+      "6. Acariciar la Melena",
+      "7. El Látigo Simple",
+      "8. Separar las Nubes",
+      "9. Retroceder el Mono",
+      "10. Giro de Tronco",
+      "11. Elevar Talones",
+      "12. Toques de Punta",
+      "13. Elevar Rodillas",
+      "14. Estiramiento Lateral",
+      "15. Recoger el Qi"
+    ];
+
+    const STORAGE_KEY = "taichi_silla_registros_v1";
+    const COLLECTION_NAME = "registros_taichi";
+
+    let db = null;
+    let firebaseReady = false;
+    let records = [];
+
+    // Elementos del DOM
+    const statusDot = document.getElementById("statusDot");
+    const statusText = document.getElementById("statusText");
+    const guideCard = document.getElementById("guideCard");
+    const toggleGuideBtn = document.getElementById("toggleGuideBtn");
+    const form = document.getElementById("taichiForm");
+    const formTitle = document.getElementById("formTitle");
+    const editingIdInput = document.getElementById("editingId");
+    const fechaInput = document.getElementById("fecha");
+    const nombreInput = document.getElementById("nombre");
+    const edadInput = document.getElementById("edad");
+    const notasInput = document.getElementById("notas");
+    const exercisesGrid = document.getElementById("exercisesGrid");
+    const progressCount = document.getElementById("progressCount");
+    const progressFill = document.getElementById("progressFill");
+    const submitBtn = document.getElementById("submitBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const selectAllBtn = document.getElementById("selectAllBtn");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+    const filterName = document.getElementById("filterName");
+    const filterDate = document.getElementById("filterDate");
+    const historyBody = document.getElementById("historyBody");
+    const emptyMsg = document.getElementById("emptyMsg");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+
+    function setTodayDate() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+      fechaInput.value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function setStatus(online, text) {
+      statusDot.className = "dot " + (online ? "online" : "offline");
+      statusText.textContent = text;
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (_) {}
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function renderExerciseCheckboxes() {
+      exercisesGrid.innerHTML = "";
+      EXERCISES.forEach((label, idx) => {
+        const wrap = document.createElement("label");
+        wrap.className = "exercise-item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.value = label;
+        cb.dataset.index = idx;
+        cb.addEventListener("change", () => {
+          wrap.classList.toggle("checked", cb.checked);
+          updateProgress();
+        });
+        const span = document.createElement("span");
+        span.textContent = label;
+        wrap.appendChild(cb);
+        wrap.appendChild(span);
+        exercisesGrid.appendChild(wrap);
+      });
+    }
+
+    function getSelectedExercises() {
+      return Array.from(exercisesGrid.querySelectorAll("input[type='checkbox']:checked"))
+        .map((cb) => cb.value);
+    }
+
+    function setSelectedExercises(list) {
+      const set = new Set(list || []);
+      exercisesGrid.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+        cb.checked = set.has(cb.value);
+        cb.closest(".exercise-item").classList.toggle("checked", cb.checked);
+      });
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = getSelectedExercises().length;
+      const pct = Math.round((count / EXERCISES.length) * 100);
+      progressCount.textContent = `${count} / ${EXERCISES.length} ejercicios (${pct}%)`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function resetForm() {
+      editingIdInput.value = "";
+      formTitle.textContent = "Registrar sesión diaria";
+      submitBtn.textContent = "Guardar registro";
+      cancelEditBtn.style.display = "none";
+      form.reset();
+      setTodayDate();
+      setSelectedExercises([]);
+    }
+
+    function renderTable() {
+      const nameQ = filterName.value.trim().toLowerCase();
+      const dateQ = filterDate.value;
+
+      const filtered = records.filter((r) => {
+        const matchName = !nameQ || (r.nombre || "").toLowerCase().includes(nameQ);
+        const matchDate = !dateQ || r.fecha === dateQ;
+        return matchName && matchDate;
+      });
+
+      historyBody.innerHTML = "";
+      if (filtered.length === 0) {
+        emptyMsg.style.display = "block";
+        return;
+      }
+      emptyMsg.style.display = "none";
+
+      filtered.forEach((rec) => {
+        const tr = document.createElement("tr");
+        const exList = Array.isArray(rec.ejercicios) ? rec.ejercicios : [];
+
+        tr.innerHTML = `
+          <td>${escapeHtml(rec.fecha || "")}</td>
+          <td><strong>${escapeHtml(rec.nombre || "")}</strong></td>
+          <td>${escapeHtml(String(rec.edad ?? ""))}</td>
+          <td><span class="badge">${exList.length} / 15</span></td>
+          <td>${escapeHtml(exList.join(", "))}</td>
+          <td>${escapeHtml(rec.notas || "—")}</td>
+          <td class="no-print" style="white-space: nowrap;">
+            <button type="button" class="btn-secondary btn-small" data-edit="${rec.id}">Editar</button>
+            <button type="button" class="btn-danger btn-small" data-del="${rec.id}">Eliminar</button>
+          </td>
+        `;
+        historyBody.appendChild(tr);
+      });
+
+      historyBody.querySelectorAll("[data-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => startEdit(btn.dataset.edit));
+      });
+      historyBody.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", () => removeRecord(btn.dataset.del));
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function startEdit(id) {
+      const rec = records.find((r) => r.id === id);
+      if (!rec) return;
+      editingIdInput.value = rec.id;
+      fechaInput.value = rec.fecha || "";
+      nombreInput.value = rec.nombre || "";
+      edadInput.value = rec.edad ?? "";
+      notasInput.value = rec.notas || "";
+      setSelectedExercises(rec.ejercicios || []);
+      formTitle.textContent = "Editando sesión registrada";
+      submitBtn.textContent = "Actualizar registro";
+      cancelEditBtn.style.display = "inline-block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function removeRecord(id) {
+      if (!confirm("¿Eliminar este registro de forma permanente?")) return;
+      if (firebaseReady && !id.startsWith("local_")) {
+        try {
+          await deleteDoc(doc(db, COLLECTION_NAME, id));
+          return;
+        } catch (err) {
+          console.error("Error al eliminar en Firestore:", err);
+          alert("No se pudo eliminar en Firebase. Revisa tus reglas de seguridad.");
+          return;
         }
+      }
+      records = records.filter((r) => r.id !== id);
+      saveLocal();
+      renderTable();
+    }
 
-        window.seleccionarNivel = function(dimension, nivel, elementoLabel) {
-            puntajesSeleccionados[dimension] = nivel;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const ejercicios = getSelectedExercises();
+      if (ejercicios.length === 0) {
+        alert("Selecciona al menos un ejercicio realizado.");
+        return;
+      }
 
-            const fila = document.querySelector(`tr[data-dim="${dimension}"]`);
-            fila.querySelectorAll('.level-option').forEach(opt => {
-                opt.classList.remove('selected-0', 'selected-1', 'selected-2', 'selected-3');
+      const payload = {
+        fecha: fechaInput.value,
+        nombre: nombreInput.value.trim(),
+        edad: Number(edadInput.value),
+        ejercicios,
+        notas: notasInput.value.trim(),
+        actualizadoEn: new Date().toISOString()
+      };
+
+      const editId = editingIdInput.value;
+
+      if (firebaseReady) {
+        try {
+          if (editId && !editId.startsWith("local_")) {
+            await updateDoc(doc(db, COLLECTION_NAME, editId), payload);
+          } else {
+            await addDoc(collection(db, COLLECTION_NAME), {
+              ...payload,
+              creadoEn: serverTimestamp()
             });
-            elementoLabel.classList.add(`selected-${nivel}`);
-
-            calcularPorcentajeISM();
-        };
-
-        function calcularPorcentajeISM() {
-            let porcentajeTotal = 0;
-            let sumaCruda = 0;
-            let dimensionesCompletas = 0;
-
-            for (const dim in pesosDimension) {
-                const val = puntajesSeleccionados[dim];
-                if (val !== null) {
-                    dimensionesCompletas++;
-                    sumaCruda += val;
-                    porcentajeTotal += (val / 3) * pesosDimension[dim];
-                }
-            }
-
-            const porcentajeRedondeado = Math.round(porcentajeTotal);
-            const percentEl = document.getElementById('ism-percent-display');
-            const rawEl = document.getElementById('ism-raw-display');
-            const badgeEl = document.getElementById('ism-status-badge');
-            const fillEl = document.getElementById('ism-progress-fill');
-            const interpEl = document.getElementById('ism-interpretation');
-            const panelEl = document.getElementById('result-panel');
-
-            percentEl.textContent = `${porcentajeRedondeado}%`;
-            rawEl.textContent = `(${sumaCruda} / 12 pts — ${dimensionesCompletas}/4 dimensiones evaluadas)`;
-            fillEl.style.width = `${porcentajeRedondeado}%`;
-
-            if (dimensionesCompletas === 0) {
-                badgeEl.textContent = "Pendiente de Evaluación";
-                badgeEl.style.background = "#e2e8f0";
-                badgeEl.style.color = "#475569";
-                fillEl.style.backgroundColor = "#94a3b8";
-                panelEl.style.borderColor = "#cbd5e1";
-                return porcentajeRedondeado;
-            }
-
-            if (porcentajeRedondeado >= 80) {
-                badgeEl.textContent = "Sobriedad Metabólica Óptima (80% - 100%)";
-                badgeEl.style.background = "#d1fae5";
-                badgeEl.style.color = "#065f46";
-                fillEl.style.backgroundColor = "#10b981";
-                panelEl.style.borderColor = "#10b981";
-                interpEl.innerHTML = `<strong>Contexto Fisiológico Limpio (${porcentajeRedondeado}%):</strong> Estabilidad metabólica y energética alta. El contenido y el tono emocional del sueño presentan mínimo sesgo somático o digestivo; apto para lectura clínica/neurocognitiva directa.`;
-            } else if (porcentajeRedondeado >= 55) {
-                badgeEl.textContent = "Sobriedad Moderada / Sesgo Leve (55% - 79%)";
-                badgeEl.style.background = "#e0f2fe";
-                badgeEl.style.color = "#075985";
-                fillEl.style.backgroundColor = "#0284c7";
-                panelEl.style.borderColor = "#0284c7";
-                interpEl.innerHTML = `<strong>Sesgo Fisiológico Leve (${porcentajeRedondeado}%):</strong> Estabilidad aceptable con ligeras variaciones en descanso o ritmo alimentario. Ponderar posible influencia somática menor antes de extraer conclusiones simbólicas o anímicas.`;
-            } else if (porcentajeRedondeado >= 30) {
-                badgeEl.textContent = "Inestabilidad Metabólica (30% - 54%)";
-                badgeEl.style.background = "#fef3c7";
-                badgeEl.style.color = "#92400e";
-                fillEl.style.backgroundColor = "#f59e0b";
-                panelEl.style.borderColor = "#f59e0b";
-                interpEl.innerHTML = `<strong>Alerta de Ruido Somático (${porcentajeRedondeado}%):</strong> Desajuste significativo en sueño, ingesta o fatiga acumulada. Alta probabilidad de sueños fragmentados o reactivos a estrés metabólico/circadiano.`;
-            } else {
-                badgeEl.textContent = "Ruido Metabólico Crítico (0% - 29%)";
-                badgeEl.style.background = "#fee2e2";
-                badgeEl.style.color = "#991b1b";
-                fillEl.style.backgroundColor = "#ef4444";
-                panelEl.style.borderColor = "#ef4444";
-                interpEl.innerHTML = `<strong>Interferencia Fisiológica Crítica (${porcentajeRedondeado}%):</strong> Condición basal fuertemente alterada (privación de sueño, desbalance calórico o agotamiento extremo). Se recomienda priorizar regulación fisiológica antes de interpretar el relato onírico.`;
-            }
-
-            return porcentajeRedondeado;
+          }
+          resetForm();
+          return;
+        } catch (err) {
+          console.error("Error guardando en Firestore:", err);
+          setStatus(false, "Error en Firebase — guardado localmente");
         }
+      }
 
-        // Precarga automática cruzando datos con elite_seguimiento_neurocognitivo
-        window.autocompletarDesdeUltimoParte = async function() {
-            const pacienteId = document.getElementById('select-patient').value;
-            if (!pacienteId) {
-                alert("Seleccione primero un paciente para buscar su último parte diario.");
-                return;
-            }
+      // Respaldo local
+      if (editId) {
+        const idx = records.findIndex((r) => r.id === editId);
+        if (idx !== -1) records[idx] = { ...records[idx], ...payload };
+      } else {
+        records.unshift({ id: "local_" + Date.now(), ...payload });
+      }
+      saveLocal();
+      renderTable();
+      resetForm();
+    });
 
-            const pacienteObj = listaPacientes.find(p => p.id === pacienteId);
-            if (!pacienteObj) return;
+    selectAllBtn.addEventListener("click", () => setSelectedExercises(EXERCISES));
+    clearAllBtn.addEventListener("click", () => setSelectedExercises([]));
+    cancelEditBtn.addEventListener("click", resetForm);
+    resetBtn.addEventListener("click", resetForm);
+    filterName.addEventListener("input", renderTable);
+    filterDate.addEventListener("change", renderTable);
 
-            try {
-                const snap = await getDocs(collection(db, "elite_seguimiento_neurocognitivo"));
-                let registros = [];
-                snap.forEach(docSnap => {
-                    const data = docSnap.data();
-                    const u = data.usuario ? data.usuario.toLowerCase() : "";
-                    if (u && (u === (pacienteObj.usuario || "").toLowerCase() || u === pacienteObj.nombre.toLowerCase())) {
-                        registros.push(data);
-                    }
-                });
+    toggleGuideBtn.addEventListener("click", () => {
+      const hidden = guideCard.style.display === "none";
+      guideCard.style.display = hidden ? "block" : "none";
+      toggleGuideBtn.textContent = hidden ? "Ocultar imagen guía" : "Mostrar imagen guía";
+    });
 
-                if (registros.length === 0) {
-                    alert("No se encontraron registros previos en el parte diario para este paciente.");
-                    return;
-                }
+    exportCsvBtn.addEventListener("click", () => {
+      if (records.length === 0) {
+        alert("No hay registros para exportar.");
+        return;
+      }
+      const header = ["Fecha", "Nombre", "Edad", "Cantidad", "Ejercicios", "Notas"];
+      const rows = records.map((r) => [
+        r.fecha || "",
+        r.nombre || "",
+        r.edad ?? "",
+        (r.ejercicios || []).length,
+        (r.ejercicios || []).join(" | "),
+        r.notas || ""
+      ]);
+      const csv = [header, ...rows]
+        .map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "seguimiento_taichi.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
 
-                registros.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
-                const ultimo = registros[0];
+    // Inicialización
+    renderExerciseCheckboxes();
+    setTodayDate();
+    records = loadLocal();
+    renderTable();
 
-                const horas = parseFloat(ultimo.sueno_horas) || 0;
-                const nivelSueno = horas >= 7 ? 3 : (horas >= 6 ? 2 : (horas >= 5 ? 1 : 0));
-
-                const cal = ultimo.alimentacion_calidad || "";
-                const nivelCalidad = cal === "Normocalórica" ? 3 : ((cal === "Hipercalórica" || cal === "Hipocalórica") ? 1 : 2);
-
-                const com = parseInt(ultimo.alimentacion_comidas) || 0;
-                const nivelComidas = (com >= 4 && com <= 5) ? 3 : (com === 3 ? 2 : (com === 2 ? 1 : 0));
-
-                const fat = ultimo.nivel_fatiga || "";
-                const nivelFatiga = fat === "Sin fatiga" ? 3 : (fat === "Poco fatigado" ? 2 : (fat === "Fatigado" ? 1 : 0));
-
-                aplicarSeleccionVisual('sueno', nivelSueno);
-                aplicarSeleccionVisual('calidad', nivelCalidad);
-                aplicarSeleccionVisual('comidas', nivelComidas);
-                aplicarSeleccionVisual('fatiga', nivelFatiga);
-
-                if (ultimo.fecha) {
-                    document.getElementById('eval-date').value = ultimo.fecha;
-                }
-
-                alert(`Datos precargados desde el parte diario del ${ultimo.fecha || 'último registro'}.`);
-            } catch (err) {
-                console.error("Error al precargar desde parte diario:", err);
-                alert("Error al consultar el parte diario en Firestore.");
-            }
-        };
-
-        function aplicarSeleccionVisual(dim, nivel) {
-            const fila = document.querySelector(`tr[data-dim="${dim}"]`);
-            const opciones = fila.querySelectorAll('.level-option');
-            if (opciones[nivel]) {
-                seleccionarNivel(dim, nivel, opciones[nivel]);
-            }
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      const q = query(collection(db, COLLECTION_NAME), orderBy("fecha", "desc"));
+      onSnapshot(
+        q,
+        (snapshot) => {
+          firebaseReady = true;
+          records = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          saveLocal();
+          renderTable();
+          setStatus(true, "Sincronizado con Firebase");
+        },
+        (err) => {
+          console.error("Error de suscripción Firestore:", err);
+          firebaseReady = false;
+          setStatus(false, "Modo local (sin acceso a Firestore)");
         }
-
-        window.reiniciarRubrica = function() {
-            puntajesSeleccionados = { sueno: null, calidad: null, comidas: null, fatiga: null };
-            document.querySelectorAll('.level-option').forEach(opt => {
-                opt.classList.remove('selected-0', 'selected-1', 'selected-2', 'selected-3');
-            });
-            document.getElementById('ism-notes').value = "";
-            calcularPorcentajeISM();
-        };
-
-        window.guardarEvaluacionISM = async function() {
-            const pacienteId = document.getElementById('select-patient').value;
-            if (!pacienteId) {
-                alert("Por favor, seleccione un paciente antes de guardar.");
-                return;
-            }
-
-            const incompletas = Object.values(puntajesSeleccionados).some(v => v === null);
-            if (incompletas) {
-                alert("Por favor, evalúe las 4 dimensiones de la rúbrica antes de guardar.");
-                return;
-            }
-
-            const pacienteObj = listaPacientes.find(p => p.id === pacienteId);
-            const porcentajeFinal = calcularPorcentajeISM();
-
-            const payload = {
-                paciente_id: pacienteObj.id,
-                paciente_nombre: pacienteObj.nombre,
-                usuario: pacienteObj.usuario || pacienteObj.nombre,
-                fecha: document.getElementById('eval-date').value,
-                indice_sobriedad_metabolica_pct: porcentajeFinal,
-                detalle_dimensiones: { ...puntajesSeleccionados },
-                clasificacion: document.getElementById('ism-status-badge').textContent,
-                observaciones: document.getElementById('ism-notes').value.trim(),
-                timestamp: new Date().toISOString()
-            };
-
-            try {
-                await addDoc(collection(db, "elite_sobriedad_metabolica"), payload);
-                alert(`¡Índice de Sobriedad Metabólica (${porcentajeFinal}%) guardado con éxito en Firestore!`);
-            } catch (err) {
-                console.error("Error al guardar ISM:", err);
-                alert("Error al guardar en la base de datos.");
-            }
-        };
-
-        initFormulario();
-    </script>
+      );
+    } catch (err) {
+      console.error("Error iniciando Firebase:", err);
+      firebaseReady = false;
+      setStatus(false, "Modo local (Firebase no disponible)");
+    }
+  </script>
 </body>
 </html>
